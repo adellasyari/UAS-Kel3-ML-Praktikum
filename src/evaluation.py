@@ -85,7 +85,7 @@ def evaluate_and_save(
     safe_name = scenario_name.lower().replace(" ", "_").replace("+", "plus")
     fig_path = os.path.join(results_dir, f"eval_{safe_name}.png")
     plt.savefig(fig_path, dpi=150)
-    plt.show()
+    plt.close(fig)
 
     # Simpan ke tabel perbandingan CSV
     csv_path = os.path.join(results_dir, "hasil_evaluasi.csv")
@@ -111,3 +111,4 @@ def evaluate_and_save(
     print(f"Tabel diperbarui di: {csv_path}")
 
     return row
+

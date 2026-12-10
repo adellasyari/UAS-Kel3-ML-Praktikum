@@ -58,3 +58,4 @@ def build_resnet_2d(input_shape=(64, 64, 3), learning_rate=1e-3):
         metrics=["accuracy"],
     )
     return model
+

@@ -102,3 +102,4 @@ def split_and_scale(X, y, test_size=0.2, random_state=42):
     print(f"Data Test  (20%) : {X_test_scaled.shape}, NORMAL={np.sum(y_test == 0)}, PNEUMONIA={np.sum(y_test == 1)}")
 
     return X_train_scaled, X_test_scaled, y_train, y_test, img_shape, scaler
+

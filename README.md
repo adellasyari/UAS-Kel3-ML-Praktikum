@@ -32,12 +32,12 @@ Seluruh anggota **wajib** mengikuti standar eksperimen berikut agar hasil antar 
 4. **Alur 6 Skenario Eksperimen (Wajib Dikerjakan Semua):**
    | Skenario | Tahapan Proses & Evaluasi | File Notebook |
    | :--- | :--- | :--- |
-   | **Skenario 1 (Baseline)** | Cek Missing Value → MinMaxScaler → 2D CNN (ResNet) → Evaluasi | `notebooks/01_baseline_resnet.ipynb` |
-   | **Skenario 2 (Ekstraksi Fitur)** | Cek Missing Value → MinMaxScaler → **PCA** → 2D CNN (ResNet) → Evaluasi | `notebooks/02_pca_resnet.ipynb` |
-   | **Skenario 3 (Imbalanced 1)** | Cek Missing Value → MinMaxScaler → **SMOTE** → 2D CNN (ResNet) → Evaluasi | `notebooks/03_smote_resnet.ipynb` |
-   | **Skenario 4 (Imbalanced 2)** | Cek Missing Value → MinMaxScaler → **ROS** → 2D CNN (ResNet) → Evaluasi | `notebooks/04_ros_resnet.ipynb` |
-   | **Skenario 5 (Fitur + Imbalanced 1)** | Cek Missing Value → MinMaxScaler → **PCA** → **SMOTE** → 2D CNN (ResNet) → Evaluasi | `notebooks/05_pca_smote_resnet.ipynb` |
-   | **Skenario 6 (Fitur + Imbalanced 2)** | Cek Missing Value → MinMaxScaler → **PCA** → **ROS** → 2D CNN (ResNet) → Evaluasi | `notebooks/06_pca_ros_resnet.ipynb` |
+   | **Skenario 1 (Baseline)** | Cek Missing Value → MinMaxScaler → 2D CNN (ResNet) → Evaluasi | `experiments/01_baseline_resnet.py` |
+   | **Skenario 2 (Ekstraksi Fitur)** | Cek Missing Value → MinMaxScaler → **PCA** → 2D CNN (ResNet) → Evaluasi | `experiments/02_pca_resnet.py` |
+   | **Skenario 3 (Imbalanced 1)** | Cek Missing Value → MinMaxScaler → **SMOTE** → 2D CNN (ResNet) → Evaluasi | `experiments/03_smote_resnet.py` |
+   | **Skenario 4 (Imbalanced 2)** | Cek Missing Value → MinMaxScaler → **ROS** → 2D CNN (ResNet) → Evaluasi | `experiments/04_ros_resnet.py` |
+   | **Skenario 5 (Fitur + Imbalanced 1)** | Cek Missing Value → MinMaxScaler → **PCA** → **SMOTE** → 2D CNN (ResNet) → Evaluasi | `experiments/05_pca_smote_resnet.py` |
+   | **Skenario 6 (Fitur + Imbalanced 2)** | Cek Missing Value → MinMaxScaler → **PCA** → **ROS** → 2D CNN (ResNet) → Evaluasi | `experiments/06_pca_ros_resnet.py` |
 
 ---
 
@@ -46,22 +46,22 @@ Pembagian ini dibuat agar setiap anggota memegang file berbeda dan terhindar dar
 
 ### 👤 Juanne (`juannemeilanie`)
 - **Eksperimen:**
-  - Mengerjakan **Skenario 1** (`notebooks/01_baseline_resnet.ipynb`)
-  - Mengerjakan **Skenario 2** (`notebooks/02_pca_resnet.ipynb`)
+  - Mengerjakan **Skenario 1** (`experiments/01_baseline_resnet.py`)
+  - Mengerjakan **Skenario 2** (`experiments/02_pca_resnet.py`)
 - **Modul Bersama (`src/`):** Menyiapkan fungsi *data loader*, split `80:20`, `MinMaxScaler`, dan arsitektur dasar **2D CNN (ResNet)**.
 - **Laporan (`.pdf`):** Menulis bagian Pra-pemrosesan Data, Ekstraksi Fitur (PCA), serta hasil Skenario 1 & 2.
 
 ### 👤 Adel (`adellasyari`) — *Git Master*
 - **Eksperimen:**
-  - Mengerjakan **Skenario 3** (`notebooks/03_smote_resnet.ipynb`)
-  - Mengerjakan **Skenario 4** (`notebooks/04_ros_resnet.ipynb`)
+  - Mengerjakan **Skenario 3** (`experiments/03_smote_resnet.py`)
+  - Mengerjakan **Skenario 4** (`experiments/04_ros_resnet.py`)
 - **Modul Bersama (`src/` & `results/`):** Menyiapkan fungsi evaluasi metrik (Akurasi, Presisi, Recall, AUC/ROC, timer training/testing) serta merekap **tabel perbandingan Skenario 1 s/d 6** di `results/`.
 - **Laporan (`.pdf`):** Menulis bagian Penanganan Imbalanced Data (SMOTE & ROS), Analisis Perbandingan Antar Skenario, dan Efisiensi Waktu Komputasi.
 
 ### 👤 Nabila Risha (`nabilarishajuliana`)
 - **Eksperimen:**
-  - Mengerjakan **Skenario 5** (`notebooks/05_pca_smote_resnet.ipynb`)
-  - Mengerjakan **Skenario 6** (`notebooks/06_pca_ros_resnet.ipynb`)
+  - Mengerjakan **Skenario 5** (`experiments/05_pca_smote_resnet.py`)
+  - Mengerjakan **Skenario 6** (`experiments/06_pca_ros_resnet.py`)
 - **Antarmuka UI/UX (`app/`):** Membangun aplikasi **Streamlit / Flask** menggunakan **model terbaik** dari hasil evaluasi 6 skenario.
 - **Laporan (`.pdf`):** Menulis bagian Hyperparameter Tuning, Hasil Antarmuka (UI/UX), dan Kesimpulan akhir.
 
@@ -103,7 +103,7 @@ Pembagian ini dibuat agar setiap anggota memegang file berbeda dan terhindar dar
    ```powershell
    git pull origin main
    ```
-2. **Kerjakan hanya di file bagianmu** (jangan mengedit file `.ipynb` milik teman secara bersamaan).
+2. **Kerjakan hanya di file bagianmu** (jangan mengedit file `.py` milik teman secara bersamaan).
 3. **Simpan & upload perubahan setelah selesai:**
    ```powershell
    git add .

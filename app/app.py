@@ -85,3 +85,4 @@ if uploaded_file is not None:
             label = "NORMAL"
             confidence = (1.0 - prob) * 100
             st.success(f"**Hasil Prediksi: {label}** (Keyakinan: {confidence:.2f}%)")
+
