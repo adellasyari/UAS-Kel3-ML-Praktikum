@@ -8,6 +8,8 @@ Cara menjalankan:
 
 import glob
 import os
+import pickle
+import sys
 import time
 import numpy as np
 import pandas as pd
@@ -63,14 +65,31 @@ st.markdown(
 )
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(BASE_DIR)
 MODELS_DIR = os.path.join(BASE_DIR, "models")
 RESULTS_DIR = os.path.join(BASE_DIR, "results")
 RESULTS_CSV = os.path.join(RESULTS_DIR, "hasil_evaluasi.csv")
+SCALER_PATH = os.path.join(MODELS_DIR, "minmax_scaler.pkl")
 
 
 @st.cache_resource
 def load_keras_model(model_path):
     return tf.keras.models.load_model(model_path)
+
+
+@st.cache_resource
+def load_minmax_scaler():
+    if os.path.exists(SCALER_PATH):
+        with open(SCALER_PATH, "rb") as f:
+            return pickle.load(f)
+    data_dir = os.path.join(BASE_DIR, "data", "chest_xray")
+    if os.path.exists(data_dir):
+        from src.data_loader import load_chest_xray_dataset, split_and_scale
+
+        X, y = load_chest_xray_dataset(data_dir=data_dir, img_size=(64, 64))
+        _, _, _, _, _, scaler = split_and_scale(X, y, test_size=0.2)
+        return scaler
+    return None
 
 
 # Header Banner
@@ -143,14 +162,18 @@ with tab_pred:
     with col_result:
         st.subheader("2. Hasil Analisis Model")
         if uploaded_file is not None:
-            # Preprocessing sesuai pipeline training
+            # Preprocessing sesuai pipeline training (resize 64x64 + MinMaxScaler)
             img_resized = image.resize((64, 64))
-            img_array = np.asarray(img_resized, dtype=np.float32) / 255.0
-            img_batch = np.expand_dims(img_array, axis=0)
+            img_array = np.asarray(img_resized, dtype=np.float32)
+            scaler = load_minmax_scaler()
+            if scaler is not None:
+                img_scaled = scaler.transform(img_array.reshape(1, -1)).reshape(1, 64, 64, 3)
+            else:
+                img_scaled = np.expand_dims(img_array / 255.0, axis=0)
 
             if st.button("🔍 Analisis Citra Sekarang", type="primary", use_container_width=True):
                 start_t = time.time()
-                prob_pneumonia = float(model.predict(img_batch, verbose=0)[0][0])
+                prob_pneumonia = float(model.predict(img_scaled, verbose=0)[0][0])
                 infer_time = time.time() - start_t
                 prob_normal = 1.0 - prob_pneumonia
 
@@ -180,7 +203,7 @@ with tab_pred:
                     )
 
                 st.write("")
-                m1, m2, m3 = st.columns(3)
+                m1, m2, m3 = st.columns([1.4, 1, 1])
                 m1.metric("Prediksi", label)
                 m2.metric("Keyakinan", f"{confidence:.2f}%")
                 m3.metric("Waktu Prediksi", f"{infer_time:.3f} dtk")
