@@ -1,58 +1,113 @@
 # UAS Praktikum Machine Learning 2026 — Kelompok 3
 
-Proyek Ujian Akhir Semester (UAS) Praktikum Machine Learning Tahun Akademik 2026/2027.
+Repository resmi Kelompok 3 untuk pengerjaan **Ujian Akhir Semester (UAS) Praktikum Machine Learning Tahun Akademik 2026/2027**.
 
-## Anggota Kelompok
-- **Juanne**
-- **Adel**
-- **Risha**
+---
 
-## Spesifikasi Tugas (Bagian 2)
-- **Dataset:** [Chest X-Ray Images (Pneumonia)](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia)
+## 1. Anggota Kelompok
+- **Adel** (`adellasyari`) — *Git Master*
+- **Juanne** (`juannemeilanie`)
+- **Nabila Risha** (`nabilarishajuliana`)
+
+---
+
+## 2. Spesifikasi Tugas (Bagian II: Klasifikasi Deep Learning — CNN)
+- **Dataset:** [Chest X-Ray Images (Pneumonia) — Kaggle](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia)
 - **Algoritma Utama:** 2D CNN (ResNet)
 - **Ekstraksi Fitur:** Principal Component Analysis (PCA)
 - **Penanganan Imbalanced Data:** SMOTE & Random Over-Sampling (ROS)
-- **Pembagian Data:** 80% Training, 20% Testing
-- **Target Performa:** Akurasi > 85%
-- **Metrik Evaluasi:** Akurasi, Presisi, Recall, AUC/ROC, dan Waktu Komputasi (Training & Testing)
 
-## Skenario Eksperimen
-1. **Skenario 1 (Baseline):** Cek Missing Value → MinMaxScaler → 2D CNN (ResNet) → Evaluasi
-2. **Skenario 2 (Ekstraksi Fitur):** Cek Missing Value → MinMaxScaler → PCA → 2D CNN (ResNet) → Evaluasi
-3. **Skenario 3 (Imbalanced 1):** Cek Missing Value → MinMaxScaler → SMOTE → 2D CNN (ResNet) → Evaluasi
-4. **Skenario 4 (Imbalanced 2):** Cek Missing Value → MinMaxScaler → ROS → 2D CNN (ResNet) → Evaluasi
-5. **Skenario 5 (Fitur + Imbalanced 1):** Cek Missing Value → MinMaxScaler → PCA → SMOTE → 2D CNN (ResNet) → Evaluasi
-6. **Skenario 6 (Fitur + Imbalanced 2):** Cek Missing Value → MinMaxScaler → PCA → ROS → 2D CNN (ResNet) → Evaluasi
+---
 
-## Struktur Folder
-```text
-UAS-Kel3-ML-Praktikum/
-├── data/          # Dataset lokal (di-ignore Git, lihat data/README.md)
-├── notebooks/     # Notebook eksperimen Skenario 1 s/d 6
-├── src/           # Modul Python bersama (preprocessing, PCA, evaluasi)
-├── app/           # Antarmuka UI/UX (Streamlit / Flask) untuk model terbaik
-├── models/        # Bobot model terbaik (di-ignore jika berukuran besar)
-├── results/       # Tabel perbandingan metrik & grafik hasil evaluasi
-└── docs/          # Laporan analisis (.pdf)
-```
+## 3. Ketentuan Wajib dari Dosen
+Seluruh anggota **wajib** mengikuti standar eksperimen berikut agar hasil antar skenario bisa dibandingkan secara adil:
+1. **Pembagian Data (Split):** `80%` Data Training dan `20%` Data Testing untuk **seluruh** skenario.
+2. **Target Performa:** Akurasi minimal **> 85%**.
+3. **Metrik Evaluasi Klasifikasi (Wajib Dicatat Semua):**
+   - Akurasi
+   - Presisi
+   - Recall
+   - AUC / ROC
+   - **Waktu Komputasi** (Waktu Training dan Waktu Testing)
+4. **Alur 6 Skenario Eksperimen (Wajib Dikerjakan Semua):**
+   | Skenario | Tahapan Proses & Evaluasi | File Notebook |
+   | :--- | :--- | :--- |
+   | **Skenario 1 (Baseline)** | Cek Missing Value → MinMaxScaler → 2D CNN (ResNet) → Evaluasi | `notebooks/01_baseline_resnet.ipynb` |
+   | **Skenario 2 (Ekstraksi Fitur)** | Cek Missing Value → MinMaxScaler → **PCA** → 2D CNN (ResNet) → Evaluasi | `notebooks/02_pca_resnet.ipynb` |
+   | **Skenario 3 (Imbalanced 1)** | Cek Missing Value → MinMaxScaler → **SMOTE** → 2D CNN (ResNet) → Evaluasi | `notebooks/03_smote_resnet.ipynb` |
+   | **Skenario 4 (Imbalanced 2)** | Cek Missing Value → MinMaxScaler → **ROS** → 2D CNN (ResNet) → Evaluasi | `notebooks/04_ros_resnet.ipynb` |
+   | **Skenario 5 (Fitur + Imbalanced 1)** | Cek Missing Value → MinMaxScaler → **PCA** → **SMOTE** → 2D CNN (ResNet) → Evaluasi | `notebooks/05_pca_smote_resnet.ipynb` |
+   | **Skenario 6 (Fitur + Imbalanced 2)** | Cek Missing Value → MinMaxScaler → **PCA** → **ROS** → 2D CNN (ResNet) → Evaluasi | `notebooks/06_pca_ros_resnet.ipynb` |
 
-## Cara Setup Lokal
-1. **Clone repository:**
-   ```bash
-   git clone <URL_REPOSITORY_GITHUB>
+---
+
+## 4. Pembagian Tugas Kelompok
+Pembagian ini dibuat agar setiap anggota memegang file berbeda dan terhindar dari bentrok (*merge conflict*) saat `git push`:
+
+### 👤 Juanne (`juannemeilanie`)
+- **Eksperimen:**
+  - Mengerjakan **Skenario 1** (`notebooks/01_baseline_resnet.ipynb`)
+  - Mengerjakan **Skenario 2** (`notebooks/02_pca_resnet.ipynb`)
+- **Modul Bersama (`src/`):** Menyiapkan fungsi *data loader*, split `80:20`, `MinMaxScaler`, dan arsitektur dasar **2D CNN (ResNet)**.
+- **Laporan (`.pdf`):** Menulis bagian Pra-pemrosesan Data, Ekstraksi Fitur (PCA), serta hasil Skenario 1 & 2.
+
+### 👤 Adel (`adellasyari`) — *Git Master*
+- **Eksperimen:**
+  - Mengerjakan **Skenario 3** (`notebooks/03_smote_resnet.ipynb`)
+  - Mengerjakan **Skenario 4** (`notebooks/04_ros_resnet.ipynb`)
+- **Modul Bersama (`src/` & `results/`):** Menyiapkan fungsi evaluasi metrik (Akurasi, Presisi, Recall, AUC/ROC, timer training/testing) serta merekap **tabel perbandingan Skenario 1 s/d 6** di `results/`.
+- **Laporan (`.pdf`):** Menulis bagian Penanganan Imbalanced Data (SMOTE & ROS), Analisis Perbandingan Antar Skenario, dan Efisiensi Waktu Komputasi.
+
+### 👤 Nabila Risha (`nabilarishajuliana`)
+- **Eksperimen:**
+  - Mengerjakan **Skenario 5** (`notebooks/05_pca_smote_resnet.ipynb`)
+  - Mengerjakan **Skenario 6** (`notebooks/06_pca_ros_resnet.ipynb`)
+- **Antarmuka UI/UX (`app/`):** Membangun aplikasi **Streamlit / Flask** menggunakan **model terbaik** dari hasil evaluasi 6 skenario.
+- **Laporan (`.pdf`):** Menulis bagian Hyperparameter Tuning, Hasil Antarmuka (UI/UX), dan Kesimpulan akhir.
+
+---
+
+## 5. Luaran Wajib yang Harus Dikumpulkan
+1. **File Kode Program (`.ipynb` / `.py`):** Seluruh tahapan pra-pemrosesan, pembangunan model, pengujian 6 skenario, dan pencatatan waktu komputasi.
+2. **Antarmuka (UI/UX) (`app/`):** Aplikasi Streamlit / Flask untuk model terbaik dari 6 skenario.
+3. **Laporan Analisis (`.pdf`) di `docs/`:** Wajib memuat:
+   - Input fitur dan Output fitur
+   - Hyperparameter tuning
+   - Hasil seluruh tahapan (Pre-processing, Ekstraksi fitur, Training, Testing)
+   - Tabel perbandingan hasil evaluasi antar skenario (Skenario 1 s/d 6)
+   - Hasil Antarmuka (UI/UX)
+   - Analisis pengaruh ekstraksi fitur (PCA), penanganan imbalanced data (SMOTE & ROS), serta efisiensi waktu komputasi.
+
+---
+
+## 6. Cara Setup Pertama Kali di Laptop Masing-Masing
+1. **Terima Undangan GitHub:** Cek email / notifikasi GitHub dan klik **Accept invitation**.
+2. **Clone Repository:**
+   ```powershell
+   git clone https://github.com/adellasyari/UAS-Kel3-ML-Praktikum.git
    cd UAS-Kel3-ML-Praktikum
    ```
-2. **Buat virtual environment & install dependencies:**
-   ```bash
+3. **Buat Virtual Environment & Install Library:**
+   ```powershell
    python -m venv .venv
-   # Windows PowerShell:
    .venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    ```
-3. **Download dataset:** Ikuti petunjuk di `data/README.md`.
+4. **Siapkan Dataset Lokal:** Download dataset dari Kaggle (lihat `data/README.md`) dan ekstrak ke dalam folder `data/`.
+   > ⚠️ **PENTING:** Jangan pernah meng-upload/push gambar dataset ke GitHub! Folder `data/` sudah otomatis di-ignore oleh `.gitignore`.
 
-## Aturan Kolaborasi Git Tim
-- Selalu jalankan `git pull origin main` sebelum mulai mengerjakan tugas.
-- Kerjakan skenario di file notebook masing-masing atau gunakan branch terpisah (`git checkout -b nama-fitur`) agar terhindar dari *merge conflict*.
-- Jangan pernah meng-upload dataset gambar ke Git.
+---
 
+## 7. Aturan Wajib Git Saat Kerja Bareng
+1. **Selalu `pull` sebelum mulai ngoding** agar mendapat update terbaru dari teman:
+   ```powershell
+   git pull origin main
+   ```
+2. **Kerjakan hanya di file bagianmu** (jangan mengedit file `.ipynb` milik teman secara bersamaan).
+3. **Simpan & upload perubahan setelah selesai:**
+   ```powershell
+   git add .
+   git commit -m "Selesai skenario X - [Nama]"
+   git push origin main
+   ```
+4. Jika muncul error saat `git push` (*rejected / non-fast-forward*), jalankan `git pull origin main` terlebih dahulu, baru `git push origin main` lagi.
