@@ -40,7 +40,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Dokumen pribadi / file soal (hanya lokal)
+# Dokumen pribadi / file soal & referensi UTS (hanya lokal)
 docs/Soal_UAS_Praktikum_Machine_Learning_2026.docx
+Laporan UTS_Kelompok 3.pdf
+.agents/
 
 
