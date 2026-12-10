@@ -16,3 +16,4 @@ https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia
        └── val/
    ```
 3. Pastikan file gambar (`.jpeg`, `.png`, dll.) **tidak** muncul saat menjalankan `git status` (sudah ditangani oleh `.gitignore`).
+
