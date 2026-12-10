@@ -36,14 +36,14 @@ def main():
 
     # Training 2D CNN (ResNet)
     model = build_resnet_2d(input_shape=img_shape, learning_rate=1e-3)
-    early_stop = EarlyStopping(monitor='val_loss', patience=4, restore_best_weights=True)
+    early_stop = EarlyStopping(monitor='val_loss', patience=8, restore_best_weights=True)
 
     start_train = time.time()
     model.fit(
         X_train_img, y_train,
         validation_split=0.1,
-        epochs=20,
-        batch_size=32,
+        epochs=25,
+        batch_size=16,
         callbacks=[early_stop],
         verbose=1,
     )

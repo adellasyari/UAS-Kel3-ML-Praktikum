@@ -33,3 +33,4 @@ if __name__ == "__main__":
     for script in SCRIPTS:
         run_script(script)
     print("\nSemua skenario 1 s/d 6 selesai dijalankan!")
+

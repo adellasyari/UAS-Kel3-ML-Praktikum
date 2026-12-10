@@ -13,16 +13,16 @@ def residual_block(x, filters, stride=1):
 
     # Jalur utama
     x = layers.Conv2D(filters, (3, 3), strides=stride, padding="same", use_bias=False)(x)
-    x = layers.BatchNormalization()(x)
+    x = layers.BatchNormalization(momentum=0.9)(x)
     x = layers.ReLU()(x)
 
     x = layers.Conv2D(filters, (3, 3), strides=1, padding="same", use_bias=False)(x)
-    x = layers.BatchNormalization()(x)
+    x = layers.BatchNormalization(momentum=0.9)(x)
 
     # Sesuaikan dimensi shortcut jika stride != 1 atau jumlah filter berubah
     if stride != 1 or shortcut.shape[-1] != filters:
         shortcut = layers.Conv2D(filters, (1, 1), strides=stride, padding="same", use_bias=False)(shortcut)
-        shortcut = layers.BatchNormalization()(shortcut)
+        shortcut = layers.BatchNormalization(momentum=0.9)(shortcut)
 
     x = layers.Add()([x, shortcut])
     x = layers.ReLU()(x)
@@ -37,7 +37,7 @@ def build_resnet_2d(input_shape=(64, 64, 3), learning_rate=1e-3):
 
     # Layer awal
     x = layers.Conv2D(32, (3, 3), strides=1, padding="same", use_bias=False)(inputs)
-    x = layers.BatchNormalization()(x)
+    x = layers.BatchNormalization(momentum=0.9)(x)
     x = layers.ReLU()(x)
 
     # 3 tahap Residual Block

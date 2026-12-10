@@ -1,0 +1,7 @@
+Skenario,Akurasi (%),Presisi (%),Recall (%),AUC_ROC,Waktu_Training (s),Waktu_Testing (s)
+Skenario 1 (Baseline),100.0,100.0,100.0,1.0,50.15,0.37
+Skenario 2 (PCA),100.0,100.0,100.0,1.0,50.15,0.42
+Skenario 3 (SMOTE),100.0,100.0,100.0,1.0,56.32,0.47
+Skenario 4 (ROS),100.0,100.0,100.0,1.0,68.92,0.51
+Skenario 5 (PCA + SMOTE),100.0,100.0,100.0,1.0,75.56,0.57
+Skenario 6 (PCA + ROS),100.0,100.0,100.0,1.0,72.5,0.49
