@@ -1,0 +1,18 @@
+=== Skenario 2 (PCA) ===
+
+              precision    recall  f1-score   support
+
+      NORMAL     0.9216    0.8896    0.9053       317
+   PNEUMONIA     0.9596    0.9719    0.9657       855
+
+    accuracy                         0.9497      1172
+   macro avg     0.9406    0.9308    0.9355      1172
+weighted avg     0.9493    0.9497    0.9494      1172
+
+Akurasi: 94.97%
+Presisi: 95.96%
+Recall: 97.19%
+Specificity: 88.96%
+F1: 96.57%
+AUC: 0.9831
+Waktu training: 720.33s, testing: 10.11s

@@ -1,0 +1,18 @@
+=== Skenario 3 (SMOTE) ===
+
+              precision    recall  f1-score   support
+
+      NORMAL     0.8899    0.9180    0.9037       317
+   PNEUMONIA     0.9692    0.9579    0.9635       855
+
+    accuracy                         0.9471      1172
+   macro avg     0.9296    0.9379    0.9336      1172
+weighted avg     0.9478    0.9471    0.9474      1172
+
+Akurasi: 94.71%
+Presisi: 96.92%
+Recall: 95.79%
+Specificity: 91.80%
+F1: 96.35%
+AUC: 0.9857
+Waktu training: 1081.08s, testing: 9.02s
