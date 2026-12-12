@@ -1,0 +1,18 @@
+=== Skenario 5 (PCA + SMOTE) ===
+
+              precision    recall  f1-score   support
+
+      NORMAL     0.9379    0.9054    0.9213       317
+   PNEUMONIA     0.9654    0.9778    0.9715       855
+
+    accuracy                         0.9582      1172
+   macro avg     0.9516    0.9416    0.9464      1172
+weighted avg     0.9579    0.9582    0.9580      1172
+
+Akurasi: 95.82%
+Presisi: 96.54%
+Recall: 97.78%
+Specificity: 90.54%
+F1: 97.15%
+AUC: 0.9866
+Waktu training: 2056.08s, testing: 28.94s

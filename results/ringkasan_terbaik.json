@@ -1,0 +1,12 @@
+{
+  "Skenario": "Skenario 5 (PCA + SMOTE)",
+  "Akurasi (%)": 95.82,
+  "Presisi (%)": 96.54,
+  "Recall (%)": 97.78,
+  "AUC_ROC": 0.9866,
+  "Waktu_Training (s)": 2056.08,
+  "Waktu_Testing (s)": 28.94,
+  "Specificity (%)": 90.54,
+  "F1 (%)": 97.15,
+  "model_keras_file": "model_skenario_5.keras"
+}

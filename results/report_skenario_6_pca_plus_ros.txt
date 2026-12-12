@@ -1,0 +1,18 @@
+=== Skenario 6 (PCA + ROS) ===
+
+              precision    recall  f1-score   support
+
+      NORMAL     0.9223    0.8991    0.9105       317
+   PNEUMONIA     0.9629    0.9719    0.9674       855
+
+    accuracy                         0.9522      1172
+   macro avg     0.9426    0.9355    0.9390      1172
+weighted avg     0.9519    0.9522    0.9520      1172
+
+Akurasi: 95.22%
+Presisi: 96.29%
+Recall: 97.19%
+Specificity: 89.91%
+F1: 96.74%
+AUC: 0.9854
+Waktu training: 1416.75s, testing: 7.00s

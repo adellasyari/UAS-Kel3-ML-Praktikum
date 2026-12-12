@@ -1,0 +1,18 @@
+=== Skenario 1 (Baseline) ===
+
+              precision    recall  f1-score   support
+
+      NORMAL     0.9000    0.8517    0.8752       317
+   PNEUMONIA     0.9461    0.9649    0.9554       855
+
+    accuracy                         0.9343      1172
+   macro avg     0.9231    0.9083    0.9153      1172
+weighted avg     0.9336    0.9343    0.9337      1172
+
+Akurasi: 93.43%
+Presisi: 94.61%
+Recall: 96.49%
+Specificity: 85.17%
+F1: 95.54%
+AUC: 0.9731
+Waktu training: 350.43s, testing: 9.43s

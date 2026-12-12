@@ -1,7 +1,7 @@
-Skenario,Akurasi (%),Presisi (%),Recall (%),AUC_ROC,Waktu_Training (s),Waktu_Testing (s)
-Skenario 1 (Baseline),100.0,100.0,100.0,1.0,50.15,0.37
-Skenario 2 (PCA),100.0,100.0,100.0,1.0,50.15,0.42
-Skenario 3 (SMOTE),100.0,100.0,100.0,1.0,56.32,0.47
-Skenario 4 (ROS),100.0,100.0,100.0,1.0,68.92,0.51
-Skenario 5 (PCA + SMOTE),100.0,100.0,100.0,1.0,75.56,0.57
-Skenario 6 (PCA + ROS),100.0,100.0,100.0,1.0,72.5,0.49
+Skenario,Akurasi (%),Presisi (%),Recall (%),AUC_ROC,Waktu_Training (s),Waktu_Testing (s),Specificity (%),F1 (%)
+Skenario 1 (Baseline),93.43,94.61,96.49,0.9731,350.43,9.43,85.17,95.54
+Skenario 2 (PCA),94.97,95.96,97.19,0.9831,720.33,10.11,88.96,96.57
+Skenario 3 (SMOTE),94.71,96.92,95.79,0.9857,1081.08,9.02,91.8,96.35
+Skenario 4 (ROS),95.48,97.18,96.61,0.9892,1495.04,16.6,92.43,96.89
+Skenario 5 (PCA + SMOTE),95.82,96.54,97.78,0.9866,2056.08,28.94,90.54,97.15
+Skenario 6 (PCA + ROS),95.22,96.29,97.19,0.9854,1416.75,7.0,89.91,96.74

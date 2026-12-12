@@ -1,0 +1,18 @@
+=== Skenario 4 (ROS) ===
+
+              precision    recall  f1-score   support
+
+      NORMAL     0.9099    0.9243    0.9171       317
+   PNEUMONIA     0.9718    0.9661    0.9689       855
+
+    accuracy                         0.9548      1172
+   macro avg     0.9409    0.9452    0.9430      1172
+weighted avg     0.9550    0.9548    0.9549      1172
+
+Akurasi: 95.48%
+Presisi: 97.18%
+Recall: 96.61%
+Specificity: 92.43%
+F1: 96.89%
+AUC: 0.9892
+Waktu training: 1495.04s, testing: 16.60s

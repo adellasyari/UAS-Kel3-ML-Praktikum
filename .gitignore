@@ -1,48 +1,44 @@
-# Python & Jupyter
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-.ipynb_checkpoints/
-*/.ipynb_checkpoints/*
-
-# Virtual environments
-venv/
+# Virtual environment
 .venv/
+.venv-1/
+venv/
 env/
-ENV/
 
-# Dataset & raw images (terlalu besar untuk GitHub)
-data/*
-!data/README.md
-*.jpg
-*.jpeg
-*.png
-*.bmp
-*.tif
-*.tiff
-*.zip
-*.tar.gz
-*.rar
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.Python
 
-# Model weights berukuran besar (>50MB / >100MB ditolak GitHub)
-models/*.h5
-models/*.keras
-models/*.pt
-models/*.pth
-models/*.pkl
-!models/.gitkeep
+# Jupyter
+.ipynb_checkpoints/
 
-# OS & IDE
-.DS_Store
-Thumbs.db
+# IDE
 .vscode/
 .idea/
 
-# Dokumen pribadi / file soal & referensi UTS (hanya lokal)
-docs/Soal_UAS_Praktikum_Machine_Learning_2026.docx
-Laporan UTS_Kelompok 3.pdf
+# ===== DATASET & ARSIP (JANGAN PERNAH PUSH!) =====
+data/chest_xray/
+data/*.zip
+*.zip
+data/**/*.jpeg
+data/**/*.jpg
+data/**/*.png
+
+# ===== DOKUMEN SOAL & LAPORAN (HANYA LOKAL, JANGAN PUSH!) =====
+*.docx
+*.pdf
+docs/*.docx
+docs/*.pdf
 .agents/
 
+# ===== MODEL FILES (berat, bisa regenerate dengan run_all.py) =====
+models/*.keras
+models/*.h5
+models/*.pkl
+# Tapi tetap keep placeholder folder
+!models/.gitkeep
 
+# OS
+.DS_Store
+Thumbs.db
